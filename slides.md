@@ -42,18 +42,18 @@ layout: center
 2. CSS 選擇器
 3. CSS 權重
 4. 單位系統
+5. CSS 變數
 
 </div>
 <div>
 
 ### 排版篇
 
-5. Box Model
-2. Display 屬性
-3. Position 定位
-4. CSS 變數
-5. Flexbox 排版
-6. 總結與資源
+6. Box Model
+7. Display 屬性
+8. Position 定位
+9. Flexbox 排版
+10. 總結與資源
 
 </div>
 </div>
@@ -258,7 +258,8 @@ p {
 
 # 組合選擇器
 
-<div class="mt-4">
+<div class="grid grid-cols-2 gap-6 mt-4">
+<div>
 
 ```css {monaco}
 /* 後代選擇器 — nav 裡面「所有層」的 a */
@@ -283,8 +284,7 @@ h2 ~ p {
 ```
 
 </div>
-
-<div class="mt-4 text-sm opacity-75">
+<div class="text-sm">
 
 | 組合方式 | 符號 | 說明 |
 |----------|------|------|
@@ -293,6 +293,15 @@ h2 ~ p {
 | 相鄰兄弟 | `A + B` | 緊跟在 A 後的 B |
 | 通用兄弟 | `A ~ B` | A 後面同層的所有 B |
 
+<div class="mt-4 p-3 rounded bg-amber-900/30 text-amber-300 text-xs">
+
+💡 **最常用：後代選擇器 `A B`**<br>
+選中所有後代，不限層數。<br>
+要只選直接子元素請用 `A > B`。
+
+</div>
+
+</div>
 </div>
 
 ---
@@ -300,6 +309,9 @@ h2 ~ p {
 # 偽類選擇器
 
 根據元素「狀態」來選擇
+
+<div class="grid grid-cols-3 gap-6 mt-2">
+<div class="col-span-2">
 
 ```css {monaco}
 /* 滑鼠懸停 */
@@ -309,26 +321,45 @@ h2 ~ p {
 }
 
 /* 第一個子元素 */
-li:first-child {
-  font-weight: bold;
-}
+li:first-child { font-weight: bold; }
 
 /* 第 N 個子元素（偶數） */
-tr:nth-child(even) {
-  background: #1e293b;
-}
+tr:nth-child(even) { background: #1e293b; }
 
 /* 聚焦狀態 */
-input:focus {
-  border-color: #3b82f6;
-  outline: none;
-}
+input:focus { border-color: #3b82f6; outline: none; }
 ```
 
-<div class="mt-4 p-3 rounded bg-blue-900/30 text-sm">
+</div>
+<div class="text-sm flex flex-col gap-3">
 
-💡 常用偽類：`:hover`, `:focus`, `:active`, `:first-child`, `:last-child`, `:nth-child(n)`, `:not()`
+<div>
+<div class="text-xs text-slate-400 mb-1">狀態類</div>
+<div class="flex flex-wrap gap-1">
+  <code class="px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-300 text-xs">:hover</code>
+  <code class="px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-300 text-xs">:focus</code>
+  <code class="px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-300 text-xs">:active</code>
+  <code class="px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-300 text-xs">:disabled</code>
+  <code class="px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-300 text-xs">:checked</code>
+</div>
+</div>
 
+<div>
+<div class="text-xs text-slate-400 mb-1">結構類</div>
+<div class="flex flex-wrap gap-1">
+  <code class="px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 text-xs">:first-child</code>
+  <code class="px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 text-xs">:last-child</code>
+  <code class="px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 text-xs">:nth-child(n)</code>
+  <code class="px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 text-xs">:not()</code>
+</div>
+</div>
+
+<div class="p-2 rounded bg-green-900/30 text-xs text-green-300">
+  💡 偽類可以疊加<br>
+  <code>a:hover:not(.disabled)</code>
+</div>
+
+</div>
 </div>
 
 ---
@@ -337,32 +368,40 @@ input:focus {
 
 根據 HTML 屬性來選擇
 
-```css {monaco}
+<div class="grid grid-cols-2 gap-6 mt-2">
+<div>
+
+```css
 /* 有 type 屬性的 input */
-input[type] {
-  border: 1px solid #ccc;
-}
+input[type] { border: 1px solid #ccc; }
 
 /* type 精確等於 "email" */
-input[type="email"] {
-  border-color: #3b82f6;
-}
+input[type="email"] { border-color: #3b82f6; }
 
 /* href 開頭是 "https" */
-a[href^="https"] {
-  color: green;
-}
+a[href^="https"] { color: green; }
 
 /* href 結尾是 ".pdf" */
-a[href$=".pdf"] {
-  color: red;
-}
+a[href$=".pdf"] { color: red; }
 
 /* class 包含 "card" */
-div[class*="card"] {
-  border-radius: 8px;
-}
+div[class*="card"] { border-radius: 8px; }
 ```
+
+</div>
+<div class="text-sm">
+
+| 語法 | 說明 |
+|------|------|
+| `[attr]` | 有此屬性即可 |
+| `[attr="val"]` | 精確等於 val |
+| `[attr^="val"]` | 開頭是 val |
+| `[attr$="val"]` | 結尾是 val |
+| `[attr*="val"]` | 包含 val |
+| `[attr~="val"]` | 空格分隔的值含 val |
+
+</div>
+</div>
 
 ---
 layout: section
@@ -608,7 +647,121 @@ px, %, rem, em, vh, vw
 layout: section
 ---
 
-# 05 — Box Model
+# 05 — CSS 變數
+
+Custom Properties — 讓樣式可維護
+
+---
+
+# 定義與使用變數
+
+<div class="grid grid-cols-2 gap-6 mt-4">
+<div>
+
+```css {monaco}
+/* 在 :root 定義全域變數 */
+:root {
+  --primary: #3b82f6;
+  --secondary: #64748b;
+  --radius: 8px;
+  --spacing: 16px;
+}
+
+/* 用 var() 取用變數 */
+.btn {
+  background: var(--primary);
+  border-radius: var(--radius);
+  padding: var(--spacing);
+  color: white;
+}
+
+.card {
+  border: 1px solid var(--secondary);
+  border-radius: var(--radius);
+  padding: var(--spacing);
+}
+```
+
+</div>
+<div class="flex flex-col gap-4">
+
+<div class="p-4 rounded-lg bg-slate-800 text-sm flex flex-col gap-3">
+  <div class="font-bold text-slate-300">變數預覽</div>
+  <div class="flex items-center gap-3">
+    <div class="w-8 h-8 rounded-lg shrink-0" style="background: #3b82f6;"></div>
+    <code class="text-blue-300 text-xs">--primary: #3b82f6</code>
+  </div>
+  <div class="flex items-center gap-3">
+    <div class="w-8 h-8 rounded-lg shrink-0" style="background: #64748b;"></div>
+    <code class="text-blue-300 text-xs">--secondary: #64748b</code>
+  </div>
+  <div class="flex items-center gap-3">
+    <div class="w-8 h-2 rounded-full shrink-0 bg-white/20"></div>
+    <code class="text-blue-300 text-xs">--radius: 8px</code>
+  </div>
+</div>
+
+<div class="p-3 rounded bg-green-900/30 text-sm text-green-300">
+  💡 改一個變數，所有引用的地方同時更新！就像程式裡的常數。
+</div>
+
+</div>
+</div>
+
+---
+
+# 變數的作用域與 fallback
+
+<div class="grid grid-cols-2 gap-6 mt-4">
+<div>
+
+```css {monaco}
+:root {
+  --color: blue;
+}
+
+.dark-section {
+  /* 區域覆蓋 — 只在這個元素內生效 */
+  --color: lightblue;
+}
+
+.text {
+  /* fallback — 變數不存在時的備用值 */
+  color: var(--color);
+  font-size: var(--text-size, 16px);
+}
+```
+
+</div>
+<div class="flex flex-col gap-3">
+
+<div class="p-3 rounded-lg bg-slate-800 text-sm">
+
+**作用域規則**
+
+變數只在定義它的元素及其子元素內生效。`:root` 定義的變數等同全域。
+
+</div>
+
+<div class="p-3 rounded-lg bg-blue-900/20 border border-blue-500/30 text-sm">
+
+**實際應用場景**
+
+- **主題切換**：切換 `:root` 變數值即可換色
+- **間距系統**：`--spacing-sm` / `--spacing-md`
+- **品牌色彩**：`--brand-primary` 一處定義全站用
+- **元件客製化**：區域變數覆蓋全域預設值
+
+</div>
+
+</div>
+</div>
+
+---
+layout: section
+---
+
+# 06 — Box Model
 
 每個元素都是一個盒子
 
@@ -621,20 +774,7 @@ layout: section
 
 由內到外四層：
 
-```
-┌─────────────────────────────┐
-│          margin              │
-│  ┌───────────────────────┐  │
-│  │       border           │  │
-│  │  ┌─────────────────┐  │  │
-│  │  │    padding        │  │  │
-│  │  │  ┌───────────┐  │  │  │
-│  │  │  │  content   │  │  │  │
-│  │  │  └───────────┘  │  │  │
-│  │  └─────────────────┘  │  │
-│  └───────────────────────┘  │
-└─────────────────────────────┘
-```
+<img src="/the-box-model.webp" class="mt-4 rounded-lg" />
 
 </div>
 <div>
@@ -795,7 +935,7 @@ display: inline-block;
 
 # 常見元素的預設 Display
 
-<div class="grid grid-cols-2 gap-8 mt-6">
+<div class="grid grid-cols-2 gap-8 mt-4">
 <div>
 
 ### Block 元素
@@ -804,7 +944,6 @@ display: inline-block;
 |------|------|
 | `<div>` | 通用容器 |
 | `<p>` | 段落 |
-| `<h1>`~`<h6>` | 標題 |
 | `<ul>`, `<ol>`, `<li>` | 列表 |
 | `<form>` | 表單 |
 | `<header>`, `<footer>` | 語意區塊 |
@@ -818,18 +957,17 @@ display: inline-block;
 |------|------|
 | `<span>` | 通用行內容器 |
 | `<a>` | 連結 |
-| `<strong>`, `<em>` | 粗體、斜體 |
 | `<img>` | 圖片 (inline) |
 | `<input>` | 輸入欄位 |
 | `<button>` | 按鈕 (inline-block) |
 
+<div class="mt-3 p-2 rounded bg-amber-900/30 text-xs text-amber-300">
+
+💡 用 `display` 可覆蓋任何元素的預設值，例如讓 `<a>` 變成 block。
+
 </div>
+
 </div>
-
-<div class="mt-6 p-3 rounded bg-amber-900/30 text-sm text-amber-300">
-
-💡 你可以用 `display` 屬性覆蓋任何元素的預設值，例如讓 `<a>` 變成 block。
-
 </div>
 
 ---
@@ -891,6 +1029,9 @@ left: 30px;    /* 距離左方 */
 
 這是最常用的定位技巧
 
+<div class="grid grid-cols-2 gap-8 mt-4">
+<div>
+
 ```css {monaco}
 /* 父元素設 relative 當作定位基準 */
 .card {
@@ -913,10 +1054,28 @@ left: 30px;    /* 距離左方 */
 }
 ```
 
-<div class="mt-4 p-3 rounded bg-blue-900/30 text-sm">
+</div>
+<div class="flex flex-col gap-6">
 
-💡 **口訣**：父 relative 子 absolute。常見用途：徽章、關閉按鈕、浮層 overlay、tooltip。
+<div class="p-6 flex items-center justify-center">
+  <div style="position: relative; width: 180px; height: 120px; background: #1e293b; border-radius: 12px; border: 1px solid #334155;">
+    <div style="position: absolute; top: -8px; right: -8px; width: 24px; height: 24px; background: #ef4444; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+      <span style="color: white; font-size: 11px; font-weight: bold;">3</span>
+    </div>
+    <div style="padding: 16px; color: #94a3b8; font-size: 13px;">.card</div>
+    <div style="position: absolute; bottom: 8px; right: 10px; color: #475569; font-size: 11px;">.badge</div>
+  </div>
+</div>
 
+<div class="p-3 rounded bg-blue-900/30 text-sm">
+
+💡 **口訣**：父 relative 子 absolute
+
+常見用途：徽章、關閉按鈕、浮層 overlay、tooltip
+
+</div>
+
+</div>
 </div>
 
 ---
@@ -979,80 +1138,6 @@ left: 30px;    /* 距離左方 */
 layout: section
 ---
 
-# 08 — CSS 變數
-
-Custom Properties — 讓樣式可維護
-
----
-
-# 定義與使用變數
-
-```css {monaco}
-/* 在 :root 定義全域變數 */
-:root {
-  --primary: #3b82f6;
-  --secondary: #64748b;
-  --radius: 8px;
-  --spacing: 16px;
-}
-
-/* 用 var() 取用變數 */
-.btn {
-  background: var(--primary);
-  border-radius: var(--radius);
-  padding: var(--spacing);
-  color: white;
-}
-
-.card {
-  border: 1px solid var(--secondary);
-  border-radius: var(--radius);
-  padding: var(--spacing);
-}
-```
-
-<div class="mt-4 p-3 rounded bg-green-900/30 text-sm">
-
-💡 改一個變數，所有引用的地方同時更新！就像程式裡的常數。
-
-</div>
-
----
-
-# 變數的作用域與 fallback
-
-```css {monaco}
-:root {
-  --color: blue;
-}
-
-.dark-section {
-  /* 區域覆蓋 — 只在這個元素和子元素內生效 */
-  --color: lightblue;
-}
-
-.text {
-  /* 使用 fallback — 當變數不存在時的備用值 */
-  color: var(--color);
-  font-size: var(--text-size, 16px);  /* 如果 --text-size 未定義，用 16px */
-}
-```
-
-<div class="mt-6 p-4 rounded-lg bg-blue-900/20 border border-blue-500/30">
-
-### 實際應用場景
-
-- **主題切換**：暗色/亮色模式只需切換 `:root` 的變數值
-- **間距系統**：統一管理 `--spacing-sm`, `--spacing-md`, `--spacing-lg`
-- **品牌色彩**：`--brand-primary`, `--brand-secondary` 一處定義全站使用
-- **元件客製化**：每個元件可以有自己的區域變數
-
-</div>
-
----
-layout: section
----
-
 # 09 — Flexbox 排版
 
 一維佈局的神器
@@ -1062,21 +1147,35 @@ layout: section
 # Flexbox 核心觀念
 
 <div class="grid grid-cols-2 gap-8 mt-4">
+<div class="flex flex-col gap-4">
+
+<div class="border border-slate-600 rounded-xl p-4 bg-slate-800/50">
+  <div class="transition-all duration-500"
+    :style="{ display: 'flex', flexDirection: direction, gap: '12px', height: direction === 'column' ? '180px' : 'auto', alignItems: direction === 'column' ? 'stretch' : 'center' }">
+    <div v-for="n in 3" :key="n"
+      class="rounded-lg bg-blue-500 flex items-center justify-center text-white font-bold text-lg shrink-0 transition-all duration-500"
+      :style="direction === 'column' ? { width: '100%', height: '48px' } : { width: '64px', height: '64px' }">
+      {{ n }}
+    </div>
+  </div>
+</div>
+
+<div class="p-4 rounded-lg bg-slate-800 font-mono text-sm">
+  <div class="text-slate-400">.container {</div>
+  <div class="pl-4 text-slate-400">display: flex;</div>
+  <div class="pl-4"><span class="text-slate-400">flex-direction: </span><span class="text-yellow-300 font-bold">{{ direction }}</span><span class="text-slate-400">;</span></div>
+  <div class="text-slate-400">}</div>
+</div>
+
+</div>
+<div class="flex flex-col gap-4">
+
 <div>
 
 ### 兩個角色
 
-```css
-/* 容器 (Container) */
-.container {
-  display: flex;
-}
-
-/* 項目 (Items) — 容器的直接子元素 */
-.item {
-  /* 自動變成 flex item */
-}
-```
+- **容器 (Container)**：設 `display: flex`
+- **項目 (Items)**：容器的直接子元素
 
 ### 兩條軸線
 
@@ -1084,421 +1183,645 @@ layout: section
 - **交叉軸 (Cross Axis)**：垂直於主軸
 
 </div>
-<div>
 
-```
-flex-direction: row (預設)
-
-主軸 →→→→→→→→→→→→→
-┌────┐ ┌────┐ ┌────┐
-│ 1  │ │ 2  │ │ 3  │  ↕ 交叉軸
-└────┘ └────┘ └────┘
-
-
-flex-direction: column
-
-主軸 ↓
-┌──────────────┐
-│      1       │  ↔ 交叉軸
-├──────────────┤
-│      2       │
-├──────────────┤
-│      3       │
-└──────────────┘
-```
+<div class="flex gap-3">
+  <div v-for="opt in directions" :key="opt.value"
+    @click="direction = opt.value"
+    class="cursor-pointer flex-1 p-3 rounded-lg border text-center transition-all select-none"
+    :class="direction === opt.value ? 'border-blue-500 bg-blue-500/20 text-blue-300' : 'border-slate-600 hover:border-slate-500 text-slate-300'">
+    <div class="font-mono font-bold text-sm">{{ opt.value }}</div>
+    <div class="text-xs opacity-60 mt-0.5">{{ opt.desc }}</div>
+  </div>
+</div>
 
 </div>
 </div>
+
+<script setup>
+import { ref } from 'vue'
+const direction = ref('row')
+const directions = [
+  { value: 'row', desc: '← → 水平排列' },
+  { value: 'column', desc: '↑ ↓ 垂直排列' },
+]
+</script>
 
 ---
 
 # justify-content — 主軸對齊
 
-<div class="grid grid-cols-2 gap-6">
-<div>
+<div class="grid grid-cols-2 gap-8 mt-4">
+<div class="flex flex-col gap-4">
 
-```css {monaco}
-.container {
-  display: flex;
-  justify-content: flex-start;
-  gap: 8px;
-}
-```
+<div class="border border-slate-600 rounded-xl p-6 bg-slate-800/50">
+  <div class="flex gap-3 transition-all duration-300" :style="{ justifyContent: current }">
+    <div v-for="n in 3" :key="n" class="w-16 h-16 rounded-lg bg-blue-500 flex items-center justify-center text-white font-bold text-xl shrink-0">{{ n }}</div>
+  </div>
+</div>
+
+<div class="p-4 rounded-lg bg-slate-800 font-mono text-sm leading-relaxed">
+  <div class="text-slate-400">.container {</div>
+  <div class="pl-4 text-slate-400">display: flex;</div>
+  <div class="pl-4"><span class="text-slate-400">justify-content: </span><span class="text-yellow-300 font-bold">{{ current }}</span><span class="text-slate-400">;</span></div>
+  <div class="text-slate-400">}</div>
+</div>
 
 </div>
-<div class="text-sm">
+<div class="flex flex-col gap-2">
 
-| 值 | 效果 |
-|----|------|
-| `flex-start` | 靠左排（預設） |
-| `flex-end` | 靠右排 |
-| `center` | 置中 |
-| `space-between` | 左右貼邊，中間等分 |
-| `space-around` | 每個項目左右等距 |
-| `space-evenly` | 所有間距完全相等 |
+<div
+  v-for="opt in options"
+  :key="opt.value"
+  @click="current = opt.value"
+  class="cursor-pointer p-3 rounded-lg border transition-all select-none"
+  :class="current === opt.value ? 'border-blue-500 bg-blue-500/20 text-blue-300' : 'border-slate-600 hover:border-slate-500 text-slate-300'"
+>
+  <div class="font-mono font-bold text-sm">{{ opt.value }}</div>
+  <div class="text-xs opacity-60 mt-0.5">{{ opt.desc }}</div>
+</div>
 
 </div>
 </div>
+
+<script setup>
+import { ref } from 'vue'
+const current = ref('flex-start')
+const options = [
+  { value: 'flex-start', desc: '靠左排（預設）' },
+  { value: 'flex-end', desc: '靠右排' },
+  { value: 'center', desc: '置中' },
+  { value: 'space-between', desc: '左右貼邊，中間等分' },
+  { value: 'space-around', desc: '每個項目左右等距' },
+  { value: 'space-evenly', desc: '所有間距完全相等' },
+]
+</script>
 
 ---
 
 # align-items — 交叉軸對齊
 
-<div class="grid grid-cols-2 gap-6">
-<div>
+<div class="grid grid-cols-2 gap-8 mt-4">
+<div class="flex flex-col gap-4">
 
-```css {monaco}
-.container {
-  display: flex;
-  height: 200px;
-  align-items: stretch;
-}
-```
+<div class="border border-slate-600 rounded-xl px-6 py-4 bg-slate-800/50" style="height: 160px;">
+  <div class="flex gap-3 h-full transition-all duration-300" :style="{ alignItems: current }">
+    <div class="w-14 rounded-lg bg-blue-500 flex items-center justify-center text-white font-bold shrink-0"
+      :style="current === 'stretch' ? {} : { height: '40px' }">1</div>
+    <div class="w-14 rounded-lg bg-purple-500 flex items-center justify-center text-white font-bold shrink-0"
+      :style="current === 'stretch' ? {} : { height: '72px' }">2</div>
+    <div class="w-14 rounded-lg bg-green-500 flex items-center justify-center text-white font-bold shrink-0"
+      :style="current === 'stretch' ? {} : { height: '52px' }">3</div>
+  </div>
+</div>
 
-<div class="mt-4 p-3 rounded bg-green-900/30 text-sm">
-
-💡 **垂直水平置中**：`display: flex; justify-content: center; align-items: center;`
-
+<div class="p-4 rounded-lg bg-slate-800 font-mono text-sm">
+  <div class="text-slate-400">.container {</div>
+  <div class="pl-4 text-slate-400">display: flex;</div>
+  <div class="pl-4"><span class="text-slate-400">align-items: </span><span class="text-yellow-300 font-bold">{{ current }}</span><span class="text-slate-400">;</span></div>
+  <div class="text-slate-400">}</div>
 </div>
 
 </div>
-<div class="text-sm">
+<div class="flex flex-col gap-2">
 
-| 值 | 效果 |
-|----|------|
-| `stretch` | 拉伸填滿（預設） |
-| `flex-start` | 靠上對齊 |
-| `flex-end` | 靠下對齊 |
-| `center` | 垂直置中 |
-| `baseline` | 文字基線對齊 |
+<div
+  v-for="opt in options"
+  :key="opt.value"
+  @click="current = opt.value"
+  class="cursor-pointer p-3 rounded-lg border transition-all select-none"
+  :class="current === opt.value ? 'border-blue-500 bg-blue-500/20 text-blue-300' : 'border-slate-600 hover:border-slate-500 text-slate-300'"
+>
+  <div class="font-mono font-bold text-sm">{{ opt.value }}</div>
+  <div class="text-xs opacity-60 mt-0.5">{{ opt.desc }}</div>
+</div>
+
+<div class="mt-2 p-3 rounded bg-green-900/30 text-xs text-green-300">
+  💡 垂直水平置中：<br><span class="font-mono">justify-content: center</span><br><span class="font-mono">align-items: center</span>
+</div>
 
 </div>
 </div>
+
+<script setup>
+import { ref } from 'vue'
+const current = ref('stretch')
+const options = [
+  { value: 'stretch', desc: '拉伸填滿（預設）' },
+  { value: 'flex-start', desc: '靠上對齊' },
+  { value: 'flex-end', desc: '靠下對齊' },
+  { value: 'center', desc: '垂直置中' },
+  { value: 'baseline', desc: '文字基線對齊' },
+]
+</script>
 
 ---
 
 # flex-grow / flex-shrink / flex-basis
 
-<div class="grid grid-cols-2 gap-6">
-<div>
+<div class="grid grid-cols-2 gap-8 mt-4">
+<div class="flex flex-col gap-4">
 
-```css {monaco}
-.sidebar {
-  flex: 0 0 250px;
-  /* 不成長、不縮小、固定 250px */
-}
-
-.main {
-  flex: 1;
-  /* 自動填滿剩餘空間 */
-}
-```
-
-</div>
-<div class="text-sm">
-
-| 屬性 | 說明 | 預設值 |
-|------|------|--------|
-| `flex-grow` | 多餘空間的分配比例 | `0` |
-| `flex-shrink` | 空間不足時的縮小比例 | `1` |
-| `flex-basis` | 初始大小 | `auto` |
-| `flex` | 以上三者的簡寫 | `0 1 auto` |
-
-</div>
+<div class="border border-slate-600 rounded-xl p-4 bg-slate-800/50">
+  <div class="flex gap-3 h-20">
+    <div class="rounded-lg bg-purple-500/80 flex flex-col items-center justify-center text-white font-bold text-sm transition-all duration-500 min-w-0 overflow-hidden"
+      :style="{ flex: presets[selected].sidebar }">
+      <div>sidebar</div>
+      <div class="text-xs opacity-70 font-mono mt-1 px-1 text-center">{{ presets[selected].sidebar }}</div>
+    </div>
+    <div class="rounded-lg bg-blue-500/80 flex flex-col items-center justify-center text-white font-bold text-sm transition-all duration-500 min-w-0 overflow-hidden"
+      :style="{ flex: presets[selected].main }">
+      <div>main</div>
+      <div class="text-xs opacity-70 font-mono mt-1 px-1 text-center">{{ presets[selected].main }}</div>
+    </div>
+  </div>
 </div>
 
----
-
-# Flexbox 實戰 — Navbar
-
-<div class="grid grid-cols-2 gap-6">
-<div>
-
-```css {monaco}
-.navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 24px;
-  height: 60px;
-}
-```
-
-</div>
-<div>
-
-```css {monaco}
-.nav-links {
-  display: flex;
-  gap: 24px;
-  list-style: none;
-}
-
-.nav-links a:hover {
-  color: #3b82f6;
-}
-```
-
-</div>
+<div class="p-4 rounded-lg bg-slate-800 font-mono text-sm">
+  <div class="text-slate-400">.sidebar { <span class="text-yellow-300">flex: {{ presets[selected].sidebar }}</span>; }</div>
+  <div class="mt-1 text-slate-400">.main { <span class="text-yellow-300">flex: {{ presets[selected].main }}</span>; }</div>
 </div>
 
----
-
-# Flexbox 實戰 — Card Layout
-
-<div class="grid grid-cols-2 gap-6">
-<div>
-
-```css {monaco}
-.card-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-
-.card {
-  flex: 1 1 280px;
-  padding: 24px;
-  border-radius: 12px;
-}
-```
-
 </div>
-<div>
+<div class="flex flex-col gap-2">
 
-<div class="p-3 rounded bg-green-900/30 text-sm">
-
-💡 `flex: 1 1 280px` + `flex-wrap: wrap` = 自動響應式卡片排列，不需要 media query！
-
-</div>
-
-<div class="mt-4 p-3 rounded bg-blue-900/30 text-sm">
-
-💡 `flex-wrap: wrap` 讓項目超出時自動換行，搭配 `flex-basis` 設最小寬度。
-
+<div
+  v-for="(opt, i) in presets"
+  :key="i"
+  @click="selected = i"
+  class="cursor-pointer p-3 rounded-lg border transition-all select-none"
+  :class="selected === i ? 'border-blue-500 bg-blue-500/20 text-blue-300' : 'border-slate-600 hover:border-slate-500 text-slate-300'"
+>
+  <div class="font-bold text-sm">{{ opt.label }}</div>
+  <div class="text-xs opacity-60 mt-0.5 font-mono">sidebar: {{ opt.sidebar }} / main: {{ opt.main }}</div>
 </div>
 
 </div>
 </div>
+
+<script setup>
+import { ref } from 'vue'
+const selected = ref(0)
+const presets = [
+  { label: '側邊欄固定，主區域彈性', sidebar: '0 0 160px', main: '1' },
+  { label: '兩欄等寬', sidebar: '1', main: '1' },
+  { label: '主區域是側邊欄的兩倍', sidebar: '1', main: '2' },
+  { label: '兩欄都固定寬度', sidebar: '0 0 120px', main: '0 0 220px' },
+]
+</script>
 
 ---
 
 # flex-direction — 改變主軸方向
 
-<div class="grid grid-cols-2 gap-6">
-<div>
+<div class="grid grid-cols-2 gap-8 mt-4">
+<div class="flex flex-col gap-4">
 
-```css {monaco}
-.container {
-  display: flex;
-  flex-direction: row;
-}
-```
-
-</div>
-<div class="text-sm">
-
-| 值 | 主軸方向 |
-|----|----------|
-| `row` | 左 → 右（預設） |
-| `row-reverse` | 右 → 左 |
-| `column` | 上 → 下 |
-| `column-reverse` | 下 → 上 |
-
-</div>
+<div class="border border-slate-600 rounded-xl p-4 bg-slate-800/50" style="min-height: 200px;">
+  <div class="h-full transition-all duration-500"
+    :style="{ display: 'flex', flexDirection: current, gap: '12px', alignItems: current.includes('column') ? 'stretch' : 'center' }">
+    <div v-for="item in items" :key="item.label"
+      class="rounded-lg flex items-center justify-center text-white font-bold text-sm transition-all duration-500 shrink-0"
+      :class="item.color"
+      :style="current.includes('column') ? { height: '44px', width: '100%' } : { width: '64px', height: '64px' }">
+      {{ item.label }}
+    </div>
+  </div>
 </div>
 
-<div class="mt-4 p-3 rounded bg-amber-900/30 text-sm text-amber-300">
-
-⚠️ 改變 `flex-direction` 後，`justify-content` 和 `align-items` 的作用軸也跟著對調！
+<div class="p-4 rounded-lg bg-slate-800 font-mono text-sm">
+  <div class="text-slate-400">.container {</div>
+  <div class="pl-4 text-slate-400">display: flex;</div>
+  <div class="pl-4"><span class="text-slate-400">flex-direction: </span><span class="text-yellow-300 font-bold">{{ current }}</span><span class="text-slate-400">;</span></div>
+  <div class="text-slate-400">}</div>
+</div>
 
 </div>
+<div class="flex flex-col gap-2">
+
+<div
+  v-for="opt in options"
+  :key="opt.value"
+  @click="current = opt.value"
+  class="cursor-pointer p-3 rounded-lg border transition-all select-none"
+  :class="current === opt.value ? 'border-blue-500 bg-blue-500/20 text-blue-300' : 'border-slate-600 hover:border-slate-500 text-slate-300'"
+>
+  <div class="font-mono font-bold text-sm">{{ opt.value }}</div>
+  <div class="text-xs opacity-60 mt-0.5">{{ opt.desc }}</div>
+</div>
+
+<div class="mt-2 p-3 rounded bg-amber-900/30 text-xs text-amber-300">
+  ⚠️ 改變 flex-direction 後，justify-content 和 align-items 的作用軸也跟著對調！
+</div>
+
+</div>
+</div>
+
+<script setup>
+import { ref } from 'vue'
+const current = ref('row')
+const options = [
+  { value: 'row', desc: '左 → 右（預設）' },
+  { value: 'row-reverse', desc: '右 → 左' },
+  { value: 'column', desc: '上 → 下' },
+  { value: 'column-reverse', desc: '下 → 上' },
+]
+const items = [
+  { label: '1', color: 'bg-blue-500' },
+  { label: '2', color: 'bg-purple-500' },
+  { label: '3', color: 'bg-green-500' },
+]
+</script>
 
 ---
 
 # flex-wrap & flex-flow
 
-<div class="grid grid-cols-2 gap-6">
-<div>
+<div class="grid grid-cols-2 gap-8 mt-4">
+<div class="flex flex-col gap-4">
 
-### flex-wrap — 換行控制
+<div class="border border-slate-600 rounded-xl p-4 bg-slate-800/50" style="height: 180px;">
+  <div class="h-full transition-all duration-300"
+    :style="{ display: 'flex', flexWrap: current, gap: '8px', alignContent: 'flex-start' }">
+    <div v-for="n in 7" :key="n"
+      class="w-14 h-12 rounded-lg bg-blue-500 flex items-center justify-center text-white font-bold shrink-0">
+      {{ n }}
+    </div>
+  </div>
+</div>
 
-```css {monaco}
-.container {
-  display: flex;
-  flex-wrap: nowrap;
-}
-```
-
-| 值 | 效果 |
-|----|------|
-| `nowrap` | 不換行，擠壓（預設） |
-| `wrap` | 超出時換行 |
-| `wrap-reverse` | 換行但反向排列 |
+<div class="p-4 rounded-lg bg-slate-800 font-mono text-sm">
+  <div class="text-slate-400">.container {</div>
+  <div class="pl-4 text-slate-400">display: flex;</div>
+  <div class="pl-4"><span class="text-slate-400">flex-wrap: </span><span class="text-yellow-300 font-bold">{{ current }}</span><span class="text-slate-400">;</span></div>
+  <div class="pl-4 text-slate-500">/* flex-flow: row {{ current }}; */</div>
+  <div class="text-slate-400">}</div>
+</div>
 
 </div>
-<div>
+<div class="flex flex-col gap-4">
 
-### flex-flow — 簡寫
+<div class="flex flex-col gap-2">
+  <div
+    v-for="opt in options"
+    :key="opt.value"
+    @click="current = opt.value"
+    class="cursor-pointer p-3 rounded-lg border transition-all select-none"
+    :class="current === opt.value ? 'border-blue-500 bg-blue-500/20 text-blue-300' : 'border-slate-600 hover:border-slate-500 text-slate-300'"
+  >
+    <div class="font-mono font-bold text-sm">{{ opt.value }}</div>
+    <div class="text-xs opacity-60 mt-0.5">{{ opt.desc }}</div>
+  </div>
+</div>
 
-```css
-/* flex-flow = flex-direction + flex-wrap */
-.container {
-  flex-flow: row wrap;
-}
-
-/* 等同於 */
-.container {
-  flex-direction: row;
-  flex-wrap: wrap;
-}
-```
+<div class="p-3 rounded bg-blue-900/30 text-xs text-blue-300">
+  💡 <span class="font-mono">flex-flow</span> 是 <span class="font-mono">flex-direction + flex-wrap</span> 的簡寫<br>
+  例：<span class="font-mono">flex-flow: row wrap</span>
+</div>
 
 </div>
 </div>
+
+<script setup>
+import { ref } from 'vue'
+const current = ref('nowrap')
+const options = [
+  { value: 'nowrap', desc: '不換行，項目可能被壓縮（預設）' },
+  { value: 'wrap', desc: '超出容器時自動換行' },
+  { value: 'wrap-reverse', desc: '換行但方向反轉' },
+]
+</script>
 
 ---
 
 # order — 改變項目順序
 
-<div class="grid grid-cols-2 gap-6">
-<div>
+<div class="grid grid-cols-2 gap-8 mt-4">
+<div class="flex flex-col gap-4">
 
-```css {monaco}
-.item-a { order: 2; }
-.item-b { order: 0; }  /* 預設 */
-.item-c { order: -1; } /* 最前面 */
-```
-
+<div class="border border-slate-600 rounded-xl p-6 bg-slate-800/50">
+  <div class="flex gap-3">
+    <div v-for="item in sortedItems" :key="item.id"
+      class="flex-1 h-16 rounded-lg flex flex-col items-center justify-center text-white font-bold transition-all duration-500"
+      :class="item.color">
+      <div class="text-lg">{{ item.label }}</div>
+      <div class="text-xs opacity-70 font-mono">order: {{ item.order }}</div>
+    </div>
+  </div>
 </div>
-<div class="text-sm">
 
-- 預設所有項目 `order: 0`
-- 數字**越小越前面**
-- 可用負數
-- 相同 order 按原始 HTML 順序排
-
-<div class="mt-4 p-3 rounded bg-amber-900/30 text-amber-300">
-
-⚠️ `order` 只改變視覺順序，不影響 Tab 鍵和螢幕閱讀器的順序。
-
+<div class="p-4 rounded-lg bg-slate-800 font-mono text-sm">
+  <div v-for="item in items" :key="item.id" class="text-slate-400">
+    .item-{{ item.label.toLowerCase() }} { <span class="text-yellow-300">order: {{ item.order }}</span>; }
+  </div>
 </div>
 
 </div>
+<div class="flex flex-col gap-2">
+
+<div
+  v-for="(preset, i) in presets"
+  :key="i"
+  @click="applyPreset(i)"
+  class="cursor-pointer p-3 rounded-lg border transition-all select-none"
+  :class="activePreset === i ? 'border-blue-500 bg-blue-500/20 text-blue-300' : 'border-slate-600 hover:border-slate-500 text-slate-300'"
+>
+  <div class="font-bold text-sm">{{ preset.label }}</div>
+  <div class="text-xs opacity-60 mt-0.5 font-mono">{{ preset.desc }}</div>
 </div>
+
+<div class="mt-2 p-3 rounded bg-amber-900/30 text-xs text-amber-300">
+  ⚠️ order 只改變視覺順序，不影響 Tab 鍵和螢幕閱讀器的順序。
+</div>
+
+</div>
+</div>
+
+<script setup>
+import { ref, reactive, computed } from 'vue'
+const activePreset = ref(0)
+const items = reactive([
+  { id: 1, label: 'A', order: 0, color: 'bg-blue-500' },
+  { id: 2, label: 'B', order: 0, color: 'bg-purple-500' },
+  { id: 3, label: 'C', order: 0, color: 'bg-green-500' },
+])
+const sortedItems = computed(() => [...items].sort((a, b) => a.order - b.order))
+const presets = [
+  { label: '預設順序', desc: 'A=0, B=0, C=0', orders: [0, 0, 0] },
+  { label: 'C 移到最前', desc: 'A=0, B=0, C=-1', orders: [0, 0, -1] },
+  { label: 'A 移到最後', desc: 'A=2, B=0, C=0', orders: [2, 0, 0] },
+  { label: '完全反轉', desc: 'A=2, B=1, C=0', orders: [2, 1, 0] },
+]
+function applyPreset(i) {
+  activePreset.value = i
+  presets[i].orders.forEach((order, idx) => { items[idx].order = order })
+}
+</script>
 
 ---
 
 # align-self — 單一項目對齊
 
-<div class="grid grid-cols-2 gap-6">
-<div>
+<div class="grid grid-cols-2 gap-8 mt-4">
+<div class="flex flex-col gap-4">
 
-```css {monaco}
-.container {
-  display: flex;
-  align-items: flex-start;
-}
+<div class="border border-slate-600 rounded-xl px-6 py-4 bg-slate-800/50" style="height: 180px;">
+  <div class="flex gap-3 h-full" style="align-items: flex-start;">
+    <div class="w-14 h-12 rounded-lg bg-slate-600 flex items-center justify-center text-slate-300 font-bold shrink-0">1</div>
+    <div class="w-14 rounded-lg bg-blue-500 flex items-center justify-center text-white font-bold shrink-0 transition-all duration-300 border-2 border-yellow-400"
+      :style="{ alignSelf: current, height: current === 'stretch' ? '100%' : '52px' }">
+      ★
+    </div>
+    <div class="w-14 h-12 rounded-lg bg-slate-600 flex items-center justify-center text-slate-300 font-bold shrink-0">3</div>
+  </div>
+</div>
 
-.special {
-  align-self: flex-end;
-  /* 覆蓋容器的 align-items */
-}
-```
+<div class="p-4 rounded-lg bg-slate-800 font-mono text-sm">
+  <div class="text-slate-400">.container { align-items: <span class="text-yellow-300">flex-start</span>; }</div>
+  <div class="mt-1 text-slate-400">.special {</div>
+  <div class="pl-4"><span class="text-slate-400">align-self: </span><span class="text-yellow-300 font-bold">{{ current }}</span><span class="text-slate-400">;</span></div>
+  <div class="text-slate-400">}</div>
+</div>
 
 </div>
-<div class="text-sm">
+<div class="flex flex-col gap-2">
 
-| 值 | 效果 |
-|----|------|
-| `auto` | 繼承容器的 align-items（預設） |
-| `flex-start` | 靠交叉軸起點 |
-| `flex-end` | 靠交叉軸終點 |
-| `center` | 交叉軸置中 |
-| `stretch` | 拉伸填滿 |
-| `baseline` | 基線對齊 |
+<div
+  v-for="opt in options"
+  :key="opt.value"
+  @click="current = opt.value"
+  class="cursor-pointer p-3 rounded-lg border transition-all select-none"
+  :class="current === opt.value ? 'border-blue-500 bg-blue-500/20 text-blue-300' : 'border-slate-600 hover:border-slate-500 text-slate-300'"
+>
+  <div class="font-mono font-bold text-sm">{{ opt.value }}</div>
+  <div class="text-xs opacity-60 mt-0.5">{{ opt.desc }}</div>
+</div>
 
 </div>
 </div>
+
+<script setup>
+import { ref } from 'vue'
+const current = ref('auto')
+const options = [
+  { value: 'auto', desc: '繼承容器的 align-items（預設）' },
+  { value: 'flex-start', desc: '靠交叉軸起點' },
+  { value: 'flex-end', desc: '靠交叉軸終點' },
+  { value: 'center', desc: '交叉軸置中' },
+  { value: 'stretch', desc: '拉伸填滿' },
+  { value: 'baseline', desc: '基線對齊' },
+]
+</script>
 
 ---
 
 # align-content — 多行對齊
 
-<div class="grid grid-cols-2 gap-6">
-<div>
+<div class="grid grid-cols-2 gap-8 mt-4">
+<div class="flex flex-col gap-4">
 
-```css {monaco}
-.container {
-  display: flex;
-  flex-wrap: wrap;
-  align-content: flex-start;
-  height: 400px;
-}
-```
+<div class="border border-slate-600 rounded-xl p-3 bg-slate-800/50" style="height: 180px;">
+  <div class="flex flex-wrap gap-2 h-full transition-all duration-300"
+    :style="{ alignContent: current }">
+    <div v-for="n in 8" :key="n"
+      class="w-12 h-8 rounded-lg bg-blue-500 flex items-center justify-center text-white font-bold text-sm shrink-0">
+      {{ n }}
+    </div>
+  </div>
+</div>
 
-<div class="mt-3 p-3 rounded bg-blue-900/30 text-sm">
-
-💡 只在 `flex-wrap: wrap` 且有**多行**時才有效果。
-
+<div class="p-3 rounded-lg bg-slate-800 font-mono text-sm">
+  <div class="text-slate-400">.container {</div>
+  <div class="pl-4 text-slate-400">display: flex; flex-wrap: wrap;</div>
+  <div class="pl-4"><span class="text-slate-400">align-content: </span><span class="text-yellow-300 font-bold">{{ current }}</span><span class="text-slate-400">;</span></div>
+  <div class="text-slate-400">}</div>
 </div>
 
 </div>
-<div class="text-sm">
+<div class="flex flex-col gap-1.5">
 
-| 值 | 效果 |
-|----|------|
-| `flex-start` | 所有行靠上 |
-| `flex-end` | 所有行靠下 |
-| `center` | 所有行置中 |
-| `space-between` | 首尾行貼邊，中間等分 |
-| `space-around` | 每行上下等距 |
-| `stretch` | 拉伸填滿（預設） |
+<div
+  v-for="opt in options"
+  :key="opt.value"
+  @click="current = opt.value"
+  class="cursor-pointer px-3 py-2 rounded-lg border transition-all select-none"
+  :class="current === opt.value ? 'border-blue-500 bg-blue-500/20 text-blue-300' : 'border-slate-600 hover:border-slate-500 text-slate-300'"
+>
+  <div class="font-mono font-bold text-sm">{{ opt.value }}</div>
+  <div class="text-xs opacity-60">{{ opt.desc }}</div>
+</div>
+
+<div class="p-2 rounded bg-blue-900/30 text-xs text-blue-300">
+  💡 只在 flex-wrap: wrap 且有多行時才有效果。
+</div>
 
 </div>
 </div>
+
+<script setup>
+import { ref } from 'vue'
+const current = ref('flex-start')
+const options = [
+  { value: 'flex-start', desc: '所有行靠上' },
+  { value: 'flex-end', desc: '所有行靠下' },
+  { value: 'center', desc: '所有行置中' },
+  { value: 'space-between', desc: '首尾行貼邊，中間等分' },
+  { value: 'space-around', desc: '每行上下等距' },
+  { value: 'stretch', desc: '拉伸填滿（預設）' },
+]
+</script>
 
 ---
 
-# Flexbox Cheat Sheet
+# Flexbox 實戰 — Navbar
 
-<div class="grid grid-cols-2 gap-6 text-xs">
-<div>
+<div class="flex flex-col gap-4 mt-4">
 
-### 容器屬性 (Container)
+<div class="border border-slate-600 rounded-xl overflow-hidden">
+  <div class="flex items-center px-6 h-14 bg-slate-800 transition-all duration-300"
+    :style="{ justifyContent: justifyNav }">
+    <div class="text-white font-bold text-lg shrink-0">🚀 Logo</div>
+    <div class="flex gap-6 shrink-0" :class="justifyNav === 'flex-start' ? 'ml-8' : ''">
+      <span class="text-slate-300 hover:text-white cursor-pointer transition-colors text-sm">首頁</span>
+      <span class="text-slate-300 hover:text-white cursor-pointer transition-colors text-sm">產品</span>
+      <span class="text-slate-300 hover:text-white cursor-pointer transition-colors text-sm">關於我們</span>
+    </div>
+    <button class="shrink-0 px-4 py-1.5 bg-blue-500 hover:bg-blue-600 text-white rounded-lg text-sm transition-colors"
+      :class="justifyNav === 'flex-start' ? 'ml-4' : ''">登入</button>
+  </div>
+</div>
+
+<div class="grid grid-cols-2 gap-6">
+<div class="p-4 rounded-lg bg-slate-800 font-mono text-xs leading-relaxed">
+  <div class="text-slate-400">.navbar {</div>
+  <div class="pl-4 text-slate-400">display: <span class="text-yellow-300">flex</span>;</div>
+  <div class="pl-4 text-slate-400">justify-content: <span class="text-yellow-300">{{ justifyNav }}</span>;</div>
+  <div class="pl-4 text-slate-400">align-items: <span class="text-yellow-300">center</span>;</div>
+  <div class="pl-4 text-slate-400">padding: <span class="text-yellow-300">0 24px</span>;</div>
+  <div class="text-slate-400">}</div>
+</div>
+<div class="flex flex-col gap-2">
+  <div class="text-slate-400 text-xs mb-1">切換 justify-content：</div>
+  <div v-for="opt in navOptions" :key="opt.value"
+    @click="justifyNav = opt.value"
+    class="cursor-pointer p-2 rounded-lg border transition-all select-none"
+    :class="justifyNav === opt.value ? 'border-blue-500 bg-blue-500/20 text-blue-300' : 'border-slate-600 hover:border-slate-500 text-slate-300'">
+    <span class="font-mono font-bold text-sm">{{ opt.value }}</span>
+    <span class="text-xs opacity-60 ml-2">{{ opt.desc }}</span>
+  </div>
+</div>
+</div>
+
+</div>
+
+<script setup>
+import { ref } from 'vue'
+const justifyNav = ref('space-between')
+const navOptions = [
+  { value: 'space-between', desc: '左右推開（常見導覽列）' },
+  { value: 'flex-start', desc: '靠左排' },
+  { value: 'center', desc: '置中' },
+]
+</script>
+
+---
+
+# Flexbox 實戰 — Card Layout
+
+<div class="flex flex-col gap-4 mt-4">
+
+<div class="border border-slate-600 rounded-xl p-4 bg-slate-800/50" style="min-height: 120px;">
+  <div class="flex gap-3 transition-all duration-300" :style="{ flexWrap: wrapMode }">
+    <div v-for="(card, i) in cards" :key="i"
+      class="rounded-xl p-3 bg-blue-500/20 border border-blue-500/30 transition-all duration-300"
+      style="flex: 1 1 180px;">
+      <div class="text-blue-300 font-bold text-sm">{{ card.title }}</div>
+      <div class="text-slate-400 text-xs mt-1">{{ card.desc }}</div>
+    </div>
+  </div>
+</div>
+
+<div class="grid grid-cols-2 gap-6">
+<div class="p-4 rounded-lg bg-slate-800 font-mono text-xs leading-relaxed">
+  <div class="text-slate-400">.card-grid {</div>
+  <div class="pl-4 text-slate-400">display: <span class="text-yellow-300">flex</span>;</div>
+  <div class="pl-4 text-slate-400">flex-wrap: <span class="text-yellow-300">{{ wrapMode }}</span>;</div>
+  <div class="pl-4 text-slate-400">gap: <span class="text-yellow-300">12px</span>;</div>
+  <div class="text-slate-400">}</div>
+  <div class="mt-1 text-slate-400">.card { flex: <span class="text-yellow-300">1 1 180px</span>; }</div>
+</div>
+<div class="flex flex-col gap-2">
+  <div v-for="opt in wrapOptions" :key="opt.value"
+    @click="wrapMode = opt.value"
+    class="cursor-pointer p-2 rounded-lg border transition-all select-none"
+    :class="wrapMode === opt.value ? 'border-blue-500 bg-blue-500/20 text-blue-300' : 'border-slate-600 hover:border-slate-500 text-slate-300'">
+    <div class="font-mono font-bold text-sm">{{ opt.value }}</div>
+    <div class="text-xs opacity-60">{{ opt.desc }}</div>
+  </div>
+  <div class="mt-1 p-3 rounded bg-green-900/30 text-xs text-green-300">
+    💡 wrap + flex: 1 1 180px = 自動響應式，不需要 media query！
+  </div>
+</div>
+</div>
+
+</div>
+
+<script setup>
+import { ref } from 'vue'
+const wrapMode = ref('wrap')
+const wrapOptions = [
+  { value: 'nowrap', desc: '不換行，項目可能被壓縮' },
+  { value: 'wrap', desc: '超出時自動換行' },
+  { value: 'wrap-reverse', desc: '換行但方向反轉' },
+]
+const cards = [
+  { title: 'Card A', desc: '前端開發' },
+  { title: 'Card B', desc: '後端架構' },
+  { title: 'Card C', desc: '資料庫設計' },
+  { title: 'Card D', desc: 'DevOps' },
+  { title: 'Card E', desc: 'UI/UX' },
+]
+</script>
+
+---
+
+# Flexbox Cheat Sheet — 容器屬性
+
+<div class="mt-4 text-sm">
 
 | 屬性 | 值 | 預設 |
 |------|-----|------|
 | `display` | `flex`, `inline-flex` | — |
 | `flex-direction` | `row`, `row-reverse`, `column`, `column-reverse` | `row` |
 | `flex-wrap` | `nowrap`, `wrap`, `wrap-reverse` | `nowrap` |
-| `flex-flow` | `<direction> <wrap>` | `row nowrap` |
+| `flex-flow` | `<direction> <wrap>` 的簡寫 | `row nowrap` |
 | `justify-content` | `flex-start`, `flex-end`, `center`, `space-between`, `space-around`, `space-evenly` | `flex-start` |
 | `align-items` | `stretch`, `flex-start`, `flex-end`, `center`, `baseline` | `stretch` |
 | `align-content` | `stretch`, `flex-start`, `flex-end`, `center`, `space-between`, `space-around` | `stretch` |
 | `gap` | `<length>` | `0` |
 
 </div>
-<div>
 
-### 項目屬性 (Items)
+---
+
+# Flexbox Cheat Sheet — 項目屬性
+
+<div class="mt-4 text-sm">
 
 | 屬性 | 值 | 預設 |
 |------|-----|------|
 | `order` | `<integer>` | `0` |
-| `flex-grow` | `<number>` | `0` |
-| `flex-shrink` | `<number>` | `1` |
-| `flex-basis` | `<length>`, `auto` | `auto` |
-| `flex` | `<grow> <shrink> <basis>` | `0 1 auto` |
+| `flex-grow` | `<number>` — 剩餘空間的分配比例 | `0` |
+| `flex-shrink` | `<number>` — 空間不足時的縮小比例 | `1` |
+| `flex-basis` | `<length>`, `auto` — 主軸方向的初始大小 | `auto` |
+| `flex` | `<grow> <shrink> <basis>` 的簡寫 | `0 1 auto` |
 | `align-self` | `auto`, `flex-start`, `flex-end`, `center`, `stretch`, `baseline` | `auto` |
 
-<div class="mt-4 p-3 rounded bg-green-900/30 text-sm">
+</div>
+
+<div class="mt-6 p-4 rounded bg-green-900/30">
 
 🎮 練習推薦：[Flexbox Froggy](https://flexboxfroggy.com/) — 用遊戲掌握以上所有屬性！
 
-</div>
-
-</div>
 </div>
 
 ---
